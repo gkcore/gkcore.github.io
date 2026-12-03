@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assinar o GK Core</title>
+<meta name="description" content="Assine o GK Core: orçamento e produção de corte a laser. Assinatura no cartão de crédito pelo Mercado Pago, sem fidelidade.">
+<meta name="theme-color" content="#0b0d11"><link rel="icon" href="icone-192.png">
+<style>
+:root{--bg:#0b0d11;--bg2:#11141a;--card:#161a20;--ink:#eceef1;--muted:#9aa2ad;--line:#262b33;--acc:#e5383b;--acc2:#ff6b6b;--accd:#b5161b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:inherit}
+.w{max-width:1000px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:rgba(11,13,17,.9)}
+.nav{display:flex;align-items:center;height:64px;gap:16px}
+.marca{font-weight:700;font-size:18px;text-decoration:none}.marca b{color:#ff5a5f}
+.nav a.voltar{margin-left:auto;color:var(--muted);text-decoration:none;font-size:15px}
+h1{font-size:clamp(28px,4vw,40px);margin:44px 0 8px;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 26px}
+.ciclo{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--bg2);margin-bottom:22px}
+.ciclo button{border:0;background:none;color:var(--muted);font:inherit;font-weight:600;padding:9px 18px;border-radius:9px;cursor:pointer}
+.ciclo button.on{background:linear-gradient(180deg,var(--acc),var(--accd));color:#fff}
+.lanc{background:rgba(229,56,59,.1);border:1px solid rgba(229,56,59,.35);border-radius:12px;padding:12px 16px;margin:0 0 22px;font-size:15px;display:none}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.plano{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.plano.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 14px 40px rgba(229,56,59,.18)}
+.plano h3{margin:0 0 2px;font-size:19px}.plano .q{color:var(--muted);font-size:14px;margin-bottom:12px}
+.preco{font-size:34px;font-weight:800;line-height:1}.preco small{font-size:15px;color:var(--muted);font-weight:600}
+.de{color:var(--muted);font-size:14px;text-decoration:line-through;min-height:21px}
+.obs{color:var(--muted);font-size:13px;margin-top:6px}
+.selo{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:2px 10px;margin-bottom:8px}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:22px 0 40px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}label span{font-weight:400;color:var(--muted);font-size:13px}
+input{font:inherit;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+input:focus{outline:2px solid var(--acc);border-color:transparent}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border-radius:10px;padding:13px 20px;font:inherit;font-weight:700;text-decoration:none;border:1px solid var(--accd);cursor:pointer;background:linear-gradient(180deg,var(--acc),var(--accd));color:#fff;box-shadow:0 6px 24px rgba(229,56,59,.35)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{border-radius:12px;padding:14px 16px;display:none}.msg.erro{display:block;background:rgba(229,56,59,.12);border:1px solid rgba(229,56,59,.45)}
+.msg.ok{display:block;background:rgba(46,160,67,.12);border:1px solid rgba(46,160,67,.5)}
+.garantias{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:50px;color:var(--muted);font-size:14px}
+.garantias div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px}.garantias b{color:var(--ink);display:block}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
+@media(max-width:800px){.planos,.garantias{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w nav"><a class="marca" href="./">GK <b>Core</b></a><a class="voltar" href="./">← Voltar ao site</a></div></header>
+<main class="w">
+  <div id="pago" class="msg" style="margin-top:30px"><b>Pagamento enviado!</b> Assim que o Mercado Pago aprovar, a sua licença é renovada sozinha. Abra o GK Core com internet: em poucos minutos a nova data aparece. No cartão costuma ser na hora.</div>
+  <h1>Assinar o GK Core</h1>
+  <p class="sub">Escolha o plano. O pagamento é pelo Mercado Pago e se renova sozinho. Sem fidelidade: cancele quando quiser, e os seus dados continuam guardados.</p>
+  <div class="ciclo" role="tablist"><button type="button" data-c="mensal" class="on">Mensal</button><button type="button" data-c="anual">Anual (2 meses grátis)</button></div>
+  <div class="lanc" id="lanc"></div>
+  <div class="planos" id="planos"></div>
+  <form id="f">
+    <label>E-mail da sua conta do GK Core<span>O mesmo que você usa para entrar no programa. Ainda não tem? <a href="app.html#teste">Faça o teste grátis de 14 dias</a> (leva 1 minuto).</span><input type="email" id="email" required autocomplete="email" placeholder="voce@suaempresa.com.br"></label>
+    <label>E-mail da sua conta do Mercado Pago <span>Só se for diferente do e-mail acima.</span><input type="email" id="emailPagador" autocomplete="off" placeholder="(opcional)"></label>
+    <div class="msg" id="msg"></div>
+    <button class="btn" id="ir" type="submit">Ir para o pagamento</button>
+  </form>
+  <div class="garantias">
+    <div><b>Cartão de crédito</b>Pagamento seguro pelo Mercado Pago.</div>
+    <div><b>Renovação automática</b>Ninguém precisa liberar nada: a licença atualiza sozinha.</div>
+    <div><b>Sem fidelidade</b>Para cancelar, é só cancelar a assinatura no Mercado Pago.</div>
+  </div>
+</main>
+<footer><div class="w">© <span id="ano">2026</span> GK Core · GK Inox Premium · CNPJ 69.597.758/0001-55 · Curitiba/PR · <a href="termos.html">Termos de uso</a> · <a href="https://wa.me/5541987944533" target="_blank" rel="noopener">Dúvidas no WhatsApp</a></div></footer>
+<script>
+const API = 'https://gkcore-api.gkcore.workers.dev';
+const DESC = {basico:'Para orçar rápido e certo', profissional:'Orçamento + fábrica', completo:'Todas as ferramentas'};
+const reais = v => v.toLocaleString('pt-BR', {minimumFractionDigits:v % 1 ? 2 : 0, maximumFractionDigits:2});
+const q = new URLSearchParams(location.search);
+let dados = null, ciclo = q.get('ciclo') === 'anual' ? 'anual' : 'mensal', plano = ['basico', 'profissional', 'completo'].includes(q.get('plano')) ? q.get('plano') : 'profissional';
+document.getElementById('ano').textContent = new Date().getFullYear();
+if (q.get('ok')) document.getElementById('pago').className = 'msg ok'; // só depois de voltar do Mercado Pago
+if (q.get('email')) document.getElementById('email').value = q.get('email');
+function desenha() {
+  document.querySelectorAll('.ciclo button').forEach(b => b.classList.toggle('on', b.dataset.c === ciclo));
+  const vagas = dados ? dados.lancamento.vagas : 0, temLanc = ciclo === 'mensal' && vagas > 0;
+  const l = document.getElementById('lanc');
+  l.style.display = dados && vagas > 0 ? 'block' : 'none';
+  if (dados) l.innerHTML = `<b>Oferta de lançamento:</b> ${Math.round(dados.lancamento.desconto * 100)}% de desconto nos primeiros ${dados.lancamento.meses} meses do plano mensal. Restam <b>${vagas}</b> de 20 vagas.`;
+  const lista = dados ? dados.planos : [{id:'basico', nome:'Básico', mensal:149, anual:1490}, {id:'profissional', nome:'Profissional', mensal:249, anual:2490}, {id:'completo', nome:'Completo', mensal:399, anual:3990}];
+  document.getElementById('planos').innerHTML = lista.map(p => {
+    const v = ciclo === 'anual' ? p.anual : (temLanc ? p.lancamento : p.mensal);
+    return `<div class="plano${p.id === plano ? ' on' : ''}" data-p="${p.id}" tabindex="0">${p.id === 'profissional' ? '<span class="selo">Recomendado</span>' : ''}<h3>${p.nome}</h3><div class="q">${DESC[p.id]}</div>
+      <div class="de">${temLanc ? 'R$ ' + reais(p.mensal) + '/mês' : ''}</div>
+      <div class="preco">R$ ${reais(v)}<small>/${ciclo === 'anual' ? 'ano' : 'mês'}</small></div>
+      <div class="obs">${ciclo === 'anual' ? 'equivale a R$ ' + reais(Math.round(p.anual / 12 * 100) / 100) + ' por mês' : temLanc ? 'por 12 meses, depois R$ ' + reais(p.mensal) + '/mês' : '2 computadores incluídos'}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.plano').forEach(el => { el.onclick = () => { plano = el.dataset.p; desenha(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } }; });
+}
+document.querySelectorAll('.ciclo button').forEach(b => b.onclick = () => { ciclo = b.dataset.c; desenha(); });
+desenha();
+fetch(API + '/planos').then(r => r.json()).then(j => { if (j.ok) { dados = j; desenha(); } }).catch(() => {});
+document.getElementById('f').onsubmit = async e => {
+  e.preventDefault();
+  const msg = document.getElementById('msg'), ir = document.getElementById('ir');
+  msg.className = 'msg'; ir.disabled = true; ir.textContent = 'Abrindo o Mercado Pago...';
+  try {
+    const r = await fetch(API + '/assinar', {method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email:document.getElementById('email').value, emailPagador:document.getElementById('emailPagador').value, plano, ciclo})});
+    const j = await r.json();
+    if (j.ok && j.link) { location.href = j.link; return; }
+    msg.innerHTML = (j.erro || 'Não deu certo. Tente de novo.') + (j.semConta ? ' <a href="app.html#teste">Começar o teste grátis</a>' : '');
+    msg.className = 'msg erro';
+  } catch (err) { msg.textContent = 'Sem conexão com o servidor. Confira a internet e tente de novo.'; msg.className = 'msg erro'; }
+  ir.disabled = false; ir.textContent = 'Ir para o pagamento';
+};
+</script>
+</body></html>

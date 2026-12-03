@@ -52,7 +52,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
 .plano h3{margin:0;font-size:20px}.plano .q{color:var(--muted);font-size:14px;margin:4px 0 18px}
 .plano ul{list-style:none;padding:0;margin:0 0 24px;flex:1}.plano li{padding:6px 0 6px 26px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
 .plano li::before{content:"";position:absolute;left:4px;top:13px;width:10px;height:6px;border-left:2px solid var(--acc2);border-bottom:2px solid var(--acc2);transform:rotate(-45deg)}
-.plano .btn{justify-content:center}
+.plano .btn{justify-content:center}.plano .ou{display:block;text-align:center;margin-top:10px;font-size:14px;color:var(--muted)}
 .selo{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:3px 10px;margin-bottom:10px}
 .preco{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:4px 0 4px}.preco span{font-size:18px;font-weight:700;vertical-align:top;margin-right:3px;color:var(--muted)}.preco small{font-size:15px;font-weight:600;color:var(--muted)}
 .ano{color:var(--muted);font-size:13px;margin-bottom:18px}
@@ -91,7 +91,8 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <span class="tag">Para empresas de corte a laser</span>
     <h1>Do desenho à proposta <em>em minutos</em>.</h1>
     <p class="lead">O GK Core lê o arquivo do cliente, calcula corte, chapa, dobra, tubo e solda, e monta a proposta com a sua marca. Depois acompanha a produção até a entrega.</p>
-    <div class="ctas"><a class="btn pri" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Quero%20conhecer%20o%20GK%20Core." target="_blank" rel="noopener">Pedir demonstração no WhatsApp</a><a class="btn" href="#veja">▶ Ver o vídeo</a><a class="btn" href="app.html">Já sou cliente</a></div>
+    <div class="ctas"><a class="btn pri" href="app.html#teste">Testar grátis por 14 dias</a><a class="btn" href="#veja">▶ Ver o vídeo</a><a class="btn" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20GK%20Core." target="_blank" rel="noopener">Tirar dúvidas no WhatsApp</a></div>
+    <p style="color:var(--muted);font-size:14px;margin:12px 0 0">Sem cartão e sem compromisso. Já é cliente? <a href="app.html">Abrir o GK Core</a></p>
   </div>
   <svg class="peca" viewBox="0 0 420 320" aria-hidden="true">
     <g class="base"><path d="M40 40H300L380 120V280H40Z"/><circle cx="110" cy="110" r="28"/><circle cx="300" cy="220" r="22"/><rect x="90" y="200" width="120" height="40" rx="20"/></g>
@@ -133,30 +134,31 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <h2>Como funciona</h2>
   <p class="sub">Sem instalação complicada: o GK Core abre no navegador e pode virar um ícone na área de trabalho.</p>
   <div class="passos">
-    <div class="passo"><b>Fale com a gente</b><span>Mostramos o programa e escolhemos o plano certo para a sua empresa.</span></div>
-    <div class="passo"><b>Receba o seu acesso</b><span>A conta da sua empresa é criada e você recebe um código de convite pelo WhatsApp.</span></div>
-    <div class="passo"><b>Abra e comece</b><span>Entre em gkcore.com.br, clique em "Abrir o GK Core", crie a sua senha e pronto. As atualizações chegam sozinhas.</span></div>
+    <div class="passo"><b>Crie o seu teste grátis</b><span>Leva 1 minuto e não pede cartão. Você mesmo cria a conta da sua empresa e já entra no programa.</span></div>
+    <div class="passo"><b>Faça o 1º orçamento</b><span>Siga a aula "1º orçamento em 10 minutos". As 11 vídeo-aulas ficam dentro do programa, para ver quando quiser.</span></div>
+    <div class="passo"><b>Assine quando quiser</b><span>Pelo Mercado Pago, sem fidelidade. A licença libera e renova sozinha, e as atualizações chegam sozinhas.</span></div>
   </div>
 </div></section>
 
 <section id="planos"><div class="w">
   <h2>Planos</h2>
-  <p class="sub">Comece pelo orçamento e cresça até a produção completa. Todos os planos incluem 2 computadores, as 10 vídeo-aulas e suporte pelo WhatsApp. Sem fidelidade.</p>
+  <p class="sub">Comece pelo orçamento e cresça até a produção completa. Todos os planos incluem 2 computadores, as 11 vídeo-aulas e suporte por mensagem e áudio no WhatsApp. Sem fidelidade.</p>
+  <div class="lanc" id="lancamento" style="display:none;margin:0 0 22px"></div>
   <div class="planos">
     <div class="plano"><h3>Básico</h3><div class="q">Para orçar rápido e certo</div>
       <div class="preco"><span>R$</span>149<small>/mês</small></div><div class="ano">ou R$ 1.490 por ano (2 meses grátis)</div>
       <ul><li>Orçamentos e propostas com a sua marca</li><li>Leitura de DXF e PDF de desenho</li><li>Encaixe automático</li><li>Cadastro de peças e clientes</li><li>Tabela de preços e materiais</li></ul>
-      <a class="btn" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Quero%20assinar%20o%20GK%20Core%20no%20plano%20B%C3%A1sico%20(mensal%20ou%20anual%3F)." target="_blank" rel="noopener">Assinar o Básico</a></div>
-    <div class="plano dest"><span class="selo">Mais escolhido</span><h3>Profissional</h3><div class="q">Orçamento + fábrica</div>
+      <a class="btn" href="assinar.html?plano=basico">Assinar o Básico</a><a class="ou" href="app.html#teste">ou teste grátis por 14 dias</a></div>
+    <div class="plano dest"><span class="selo">Recomendado</span><h3>Profissional</h3><div class="q">Orçamento + fábrica</div>
       <div class="preco"><span>R$</span>249<small>/mês</small></div><div class="ano">ou R$ 2.490 por ano (2 meses grátis)</div>
       <ul><li>Tudo do Básico</li><li>Ordens de serviço, produção e modo TV</li><li>Estoque e retalhos</li><li>Gerador de peças</li><li>Solda e serviços</li><li>Relatórios</li></ul>
-      <a class="btn pri" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Quero%20assinar%20o%20GK%20Core%20no%20plano%20Profissional%20(mensal%20ou%20anual%3F)." target="_blank" rel="noopener">Assinar o Profissional</a></div>
+      <a class="btn pri" href="assinar.html?plano=profissional">Assinar o Profissional</a><a class="ou" href="app.html#teste">ou teste grátis por 14 dias</a></div>
     <div class="plano"><h3>Completo</h3><div class="q">Todas as ferramentas</div>
       <div class="preco"><span>R$</span>399<small>/mês</small></div><div class="ano">ou R$ 3.990 por ano (2 meses grátis)</div>
       <ul><li>Tudo do Profissional</li><li>Peças 3D: STEP, IGES e Parasolid</li><li>Orçamento de tubos (barra de 6 m)</li><li>Projetista (móveis por frase, em 3D)</li><li>CAD de chapa com dobra em 3D</li></ul>
-      <a class="btn" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Quero%20assinar%20o%20GK%20Core%20no%20plano%20Completo%20(mensal%20ou%20anual%3F)." target="_blank" rel="noopener">Assinar o Completo</a></div>
+      <a class="btn" href="assinar.html?plano=completo">Assinar o Completo</a><a class="ou" href="app.html#teste">ou teste grátis por 14 dias</a></div>
   </div>
-  <div class="lanc" style="margin:18px 0 0"><b>Precisa de mais computadores?</b> Cada computador a mais custa R$ 39 por mês (ou R$ 390 por ano). Fale com a gente.</div>
+  <div class="lanc" style="margin:18px 0 0"><b>Precisa de mais computadores?</b> Cada computador a mais custa R$ 39 por mês (ou R$ 390 por ano). Peça pelo WhatsApp.</div>
 </div></section>
 
 <section id="duvidas" class="alt"><div class="w">
@@ -166,17 +168,26 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <details><summary>Onde ficam os meus orçamentos?</summary><p>Numa pasta que você escolhe no seu computador ou no seu Google Drive. Os dados são seus: o GK Core não envia os seus orçamentos para nenhum servidor.</p></details>
     <details><summary>Funciona sem internet?</summary><p>Sim. Depois de aberto uma vez, o GK Core continua funcionando sem internet. Com internet, ele busca as atualizações sozinho.</p></details>
     <details><summary>Quantas pessoas e computadores podem usar?</summary><p>A conta é da empresa e entra com e-mail e senha. Os planos incluem 2 computadores (cada um a mais custa R$ 39 por mês). Dentro do programa você cria quantos usuários quiser, cada um com a sua senha e o seu perfil.</p></details>
-    <details><summary>Como funciona o pagamento?</summary><p>Por mês ou por ano. Sem fidelidade: se quiser parar, é só não renovar. Os seus dados continuam guardados na sua pasta.</p></details>
-    <details><summary>Como renovo a licença?</summary><p>Fale com a gente. Na maioria dos casos a renovação entra sozinha da próxima vez que você abrir o programa com internet.</p></details>
+    <details><summary>O teste grátis tem compromisso?</summary><p>Não. O teste não pede cartão. No fim dos 14 dias o programa pede para assinar, e os seus orçamentos continuam guardados na sua pasta.</p></details>
+    <details><summary>Como funciona o pagamento?</summary><p>É uma assinatura pelo Mercado Pago, por mês ou por ano, no cartão de crédito. Ela se renova sozinha. Sem fidelidade: para parar, é só cancelar a assinatura no próprio Mercado Pago. Os seus dados continuam guardados na sua pasta.</p></details>
+    <details><summary>Como renovo a licença?</summary><p>Não precisa fazer nada. Quando o Mercado Pago aprova o pagamento, a licença renova sozinha. A nova data aparece da próxima vez que você abrir o programa com internet.</p></details>
+    <details><summary>Como aprendo a usar?</summary><p>Pelas 11 vídeo-aulas, que ficam dentro do programa, começando pela aula "1º orçamento em 10 minutos". Ficou alguma dúvida? Mande mensagem ou áudio no WhatsApp. Se precisar, mande o seu desenho que respondemos com um vídeo mostrando o passo a passo.</p></details>
   </div>
 </div></section>
 
 <section class="contato"><div class="w">
   <h2>Quer ver o GK Core com os seus desenhos?</h2>
-  <p class="sub" style="margin:0 auto 28px">Mande um arquivo DXF ou PDF de uma peça sua e fazemos o orçamento na sua frente.</p>
-  <div class="ctas"><a class="btn pri" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Quero%20conhecer%20o%20GK%20Core." target="_blank" rel="noopener">Chamar no WhatsApp · (41) 98794-4533</a><a class="btn" href="mailto:gki.noxpremium@gmail.com?subject=GK%20Core">gki.noxpremium@gmail.com</a></div>
+  <p class="sub" style="margin:0 auto 28px">Faça o teste grátis e orce as suas peças. Se preferir, mande um DXF ou PDF de uma peça sua pelo WhatsApp: fazemos o orçamento no GK Core e devolvemos um vídeo mostrando o passo a passo.</p>
+  <div class="ctas"><a class="btn pri" href="app.html#teste">Testar grátis por 14 dias</a><a class="btn" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Quero%20mandar%20um%20desenho%20para%20ver%20no%20GK%20Core." target="_blank" rel="noopener">WhatsApp · (41) 98794-4533</a><a class="btn" href="mailto:gki.noxpremium@gmail.com?subject=GK%20Core">gki.noxpremium@gmail.com</a></div>
 </div></section>
 
-<footer><div class="w"><span>© <span id="ano">2026</span> GK Core · GK Inox Premium · Curitiba/PR</span><span><a href="termos.html">Termos de uso</a> · <a href="app.html">Abrir o GK Core</a></span></div></footer>
-<script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+<footer><div class="w"><span>© <span id="ano">2026</span> GK Core · GK Inox Premium · CNPJ 69.597.758/0001-55 · Curitiba/PR</span><span><a href="termos.html">Termos de uso</a> · <a href="app.html">Abrir o GK Core</a></span></div></footer>
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
+// faixa da oferta de lançamento: lê as vagas no servidor e some quando acabar
+fetch('https://gkcore-api.gkcore.workers.dev/planos').then(r => r.json()).then(j => {
+  const v = j && j.ok && j.lancamento ? j.lancamento.vagas : 0, el = document.getElementById('lancamento');
+  if (v > 0) { el.innerHTML = `<b>Oferta de lançamento:</b> ${Math.round(j.lancamento.desconto * 100)}% de desconto nos ${j.lancamento.meses} primeiros meses do plano mensal para os 20 primeiros clientes. Restam <b>${v}</b> vagas.`; el.style.display = 'block'; }
+}).catch(() => {});
+</script>
 </body></html>
