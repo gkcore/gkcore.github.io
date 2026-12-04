@@ -79,7 +79,6 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr}.peca{max-width:320px}.grade,.passos,.planos{grid-template-columns:1fr}.nav nav{display:none}.hero{padding:48px 0}section{padding:52px 0}}
 @media(min-width:600px) and (max-width:900px){.grade{grid-template-columns:1fr 1fr}}
 </style>
-
 </head>
 <body>
 <header><div class="w nav">
@@ -197,4 +196,5 @@ fetch('https://gkcore-api.gkcore.workers.dev/planos').then(r => r.json()).then(j
   el.innerHTML = `<b>Oferta de lançamento:</b> ${pct}% nos ${L.meses} primeiros meses do mensal · ${resta}. Vale para os ${tot} primeiros clientes; o desconto entra sozinho ao assinar o plano mensal.`; el.style.display = 'block';
 }).catch(() => {});
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bbab613649f44913bda2d9381d44f9f3"}'></script>
 </body></html>
