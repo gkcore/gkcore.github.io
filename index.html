@@ -56,6 +56,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 10px;letter-spacing:-.01em}
 .selo{align-self:flex-start;font-size:12px;font-weight:700;color:#fff;background:var(--acc);border-radius:99px;padding:3px 10px;margin-bottom:10px}
 .preco{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1;margin:4px 0 4px}.preco span{font-size:18px;font-weight:700;vertical-align:top;margin-right:3px;color:var(--muted)}.preco small{font-size:15px;font-weight:600;color:var(--muted)}
 .ano{color:var(--muted);font-size:13px;margin-bottom:18px}
+.faixa{background:linear-gradient(90deg,#7a0f12,#b5161b,#7a0f12);color:#fff;text-align:center;font-size:15px;padding:9px 16px;border-bottom:1px solid #e5383b}.faixa a{color:#fff;font-weight:700;margin-left:10px;white-space:nowrap}
 .lanc{background:rgba(229,56,59,.1);border:1px solid rgba(229,56,59,.35);border-radius:12px;padding:12px 16px;margin:-12px 0 22px;font-size:15px}
 .impl{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center;margin-top:16px;background:var(--card);border:1px dashed rgba(229,56,59,.55);border-radius:16px;padding:26px}
 .impl h3{margin:0 0 8px;font-size:20px}.impl p{color:var(--muted);margin:0 0 12px}.impl ul{margin:0;padding-left:18px;color:var(--ink);font-size:15px}.impl li{margin:3px 0}
@@ -78,6 +79,7 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr}.peca{max-width:320px}.grade,.passos,.planos{grid-template-columns:1fr}.nav nav{display:none}.hero{padding:48px 0}section{padding:52px 0}}
 @media(min-width:600px) and (max-width:900px){.grade{grid-template-columns:1fr 1fr}}
 </style>
+
 </head>
 <body>
 <header><div class="w nav">
@@ -85,6 +87,7 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <nav><a href="#veja">Veja funcionando</a><a href="#recursos">Recursos</a><a href="#como">Como funciona</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
   <a class="btn pri" href="app.html">Abrir o GK Core</a>
 </div></header>
+<div id="lancTopo" class="faixa" style="display:none"></div>
 
 <div class="hero"><div class="w">
   <div>
@@ -181,13 +184,17 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   <div class="ctas"><a class="btn pri" href="app.html#teste">Testar grátis por 14 dias</a><a class="btn" href="https://wa.me/5541987944533?text=Ol%C3%A1!%20Quero%20mandar%20um%20desenho%20para%20ver%20no%20GK%20Core." target="_blank" rel="noopener">WhatsApp · (41) 98794-4533</a><a class="btn" href="mailto:gki.noxpremium@gmail.com?subject=GK%20Core">gki.noxpremium@gmail.com</a></div>
 </div></section>
 
-<footer><div class="w"><span>© <span id="ano">2026</span> GK Core · GK Inox Premium · CNPJ 69.597.758/0001-55 · Curitiba/PR</span><span><a href="termos.html">Termos de uso</a> · <a href="app.html">Abrir o GK Core</a></span></div></footer>
+<footer><div class="w"><span>© <span id="ano">2026</span> GK Core · GK Inox Premium · CNPJ 69.597.758/0001-55 · Curitiba/PR</span><span><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="app.html">Abrir o GK Core</a></span></div></footer>
 <script>
 document.getElementById('ano').textContent = new Date().getFullYear();
 // faixa da oferta de lançamento: lê as vagas no servidor e some quando acabar
 fetch('https://gkcore-api.gkcore.workers.dev/planos').then(r => r.json()).then(j => {
-  const v = j && j.ok && j.lancamento ? j.lancamento.vagas : 0, el = document.getElementById('lancamento');
-  if (v > 0) { el.innerHTML = `<b>Oferta de lançamento:</b> ${Math.round(j.lancamento.desconto * 100)}% de desconto nos ${j.lancamento.meses} primeiros meses do plano mensal para os 20 primeiros clientes. Restam <b>${v}</b> vagas.`; el.style.display = 'block'; }
+  const L = j && j.ok && j.lancamento, v = L ? L.vagas : 0;
+  if (!(v > 0)) return;
+  const tot = L.total || 20, pct = Math.round(L.desconto * 100), resta = v === 1 ? `resta <b>1</b> de ${tot} vagas` : `restam <b>${v}</b> de ${tot} vagas`;
+  const topo = document.getElementById('lancTopo'), el = document.getElementById('lancamento');
+  topo.innerHTML = `🔥 <b>Oferta de lançamento:</b> ${pct}% nos ${L.meses} primeiros meses do mensal · ${resta} <a href="#planos">Ver os planos</a>`; topo.style.display = 'block';
+  el.innerHTML = `<b>Oferta de lançamento:</b> ${pct}% nos ${L.meses} primeiros meses do mensal · ${resta}. Vale para os ${tot} primeiros clientes; o desconto entra sozinho ao assinar o plano mensal.`; el.style.display = 'block';
 }).catch(() => {});
 </script>
 </body></html>
