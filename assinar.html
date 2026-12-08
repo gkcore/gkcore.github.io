@@ -42,6 +42,19 @@ input:focus{outline:2px solid var(--acc);border-color:transparent}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:14px}
 @media(max-width:800px){.planos,.garantias{grid-template-columns:1fr}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1183081920972968');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1183081920972968&ev=PageView&noscript=1"/></noscript>
+<!-- fim Meta Pixel -->
 </head>
 <body>
 <header><div class="w nav"><a class="marca" href="./">GK <b>Core</b></a><a class="voltar" href="./">← Voltar ao site</a></div></header>
@@ -72,6 +85,8 @@ const reais = v => v.toLocaleString('pt-BR', {minimumFractionDigits:v % 1 ? 2 : 
 const q = new URLSearchParams(location.search);
 let dados = null, ciclo = q.get('ciclo') === 'anual' ? 'anual' : 'mensal', plano = ['basico', 'profissional', 'completo'].includes(q.get('plano')) ? q.get('plano') : 'profissional';
 document.getElementById('ano').textContent = new Date().getFullYear();
+// anúncios: clique em "teste grátis" conta como Lead (só o evento)
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="app.html#teste"]'); if (a && window.fbq) try { fbq('track', 'Lead'); } catch (x) {} });
 if (q.get('ok')) document.getElementById('pago').className = 'msg ok'; // só depois de voltar do Mercado Pago
 if (q.get('email')) document.getElementById('email').value = q.get('email');
 function desenha() {

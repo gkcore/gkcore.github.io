@@ -79,6 +79,19 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr}.peca{max-width:320px}.grade,.passos,.planos{grid-template-columns:1fr}.nav nav{display:none}.hero{padding:48px 0}section{padding:52px 0}}
 @media(min-width:600px) and (max-width:900px){.grade{grid-template-columns:1fr 1fr}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1183081920972968');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1183081920972968&ev=PageView&noscript=1"/></noscript>
+<!-- fim Meta Pixel -->
 </head>
 <body>
 <header><div class="w nav">
@@ -186,6 +199,8 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <footer><div class="w"><span>© <span id="ano">2026</span> GK Core · GK Inox Premium · CNPJ 69.597.758/0001-55 · Curitiba/PR</span><span><a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Política de privacidade</a> · <a href="app.html">Abrir o GK Core</a></span></div></footer>
 <script>
 document.getElementById('ano').textContent = new Date().getFullYear();
+// anúncios: clique em "teste grátis" conta como Lead (só o evento)
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="app.html#teste"]'); if (a && window.fbq) try { fbq('track', 'Lead'); } catch (x) {} });
 // faixa da oferta de lançamento: lê as vagas no servidor e some quando acabar
 fetch('https://gkcore-api.gkcore.workers.dev/planos').then(r => r.json()).then(j => {
   const L = j && j.ok && j.lancamento, v = L ? L.vagas : 0;
